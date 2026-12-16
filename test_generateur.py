@@ -26,8 +26,17 @@ def test_nom_obligatoire():
     raise AssertionError("un nom vide a été accepté")
 
 
+def test_bouton_appeler():
+    page = generer_page("Atelier Vélo", "Réparation", "9h-18h", "3 rue Verte",
+                        ["Crevaison"], telephone="06 12 34 56 78")
+    assert 'href="tel:0612345678"' in page
+    page_sans = generer_page("Atelier Vélo", "Réparation", "", "", [])
+    assert "tel:" not in page_sans
+
+
 if __name__ == "__main__":
     test_page_contient_les_informations()
     test_aucun_code_injecte_ne_passe()
     test_nom_obligatoire()
-    print("Tous les tests passent (3/3).")
+    test_bouton_appeler()
+    print("Tous les tests passent (4/4).")

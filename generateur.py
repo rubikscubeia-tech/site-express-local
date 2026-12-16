@@ -3,11 +3,14 @@
 import html
 
 
-def generer_page(nom, activite, horaires, adresse, services, couleur="#2563eb"):
+def generer_page(nom, activite, horaires, adresse, services, couleur="#2563eb", telephone=""):
     for champ, valeur in [("nom", nom), ("activite", activite)]:
         if not valeur or not valeur.strip():
             raise ValueError(f"le champ {champ} est obligatoire")
     items = "\n".join(f"      <li>{html.escape(s)}</li>" for s in services)
+    chiffres = "".join(c for c in telephone if c.isdigit() or c == "+")
+    bouton = (f'  <p><a href="tel:{chiffres}">Appeler : '
+              f'{html.escape(telephone)}</a></p>\n') if chiffres else ""
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -26,7 +29,7 @@ main {{ max-width: 42rem; margin: auto; padding: 1rem; }}
   <p>{html.escape(activite)}</p>
 </header>
 <main>
-  <h2>Services</h2>
+{bouton}  <h2>Services</h2>
   <ul>
 {items}
   </ul>
